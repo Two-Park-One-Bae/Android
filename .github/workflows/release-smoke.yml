@@ -17,7 +17,7 @@ concurrency:
 permissions:
   contents: read
   # DVC 원격(S3)에서 검출 모델을 받으려면 OIDC 토큰이 필요하다.
-  # 역할은 `nursemate-ml-models-read-role`.
+  # 역할은 `nursemate-ml-models-read-role`(2026-12 새 AWS 계정, NM-651 — secret `AWS_ML_MODELS_ROLE_ARN`).
   #
   # ⚠️ **신뢰 정책의 sub 패턴은 불변 표기여야 한다.** 이 저장소는 2026-07-15 이후에 만들어져
   # GitHub 이 기본으로 불변 subject 를 쓴다 — 토큰의 sub 가
@@ -73,7 +73,7 @@ jobs:
           mkdir -p app/src/main/assets
           grep -vE '^\s*(#|$)' app/models.md5 | while read -r MD5 NAME; do
             echo "받는 중: $NAME (md5 $MD5)"
-            aws s3 cp "s3://nursemate-ml-models/files/md5/${MD5:0:2}/${MD5:2}" \
+            aws s3 cp "s3://nursemate-ml-models-new/files/md5/${MD5:0:2}/${MD5:2}" \
               "app/src/main/assets/$NAME"
           done
           ls -l app/src/main/assets/

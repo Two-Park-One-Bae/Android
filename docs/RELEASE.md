@@ -39,11 +39,11 @@
 | `p1_loc` · `p2_tps` · `p3_trunk` · `p4_frm` · `p5_lstm_head` `.tflite` | 합 23MB | 각인 판독 다섯 조각 (`ImprintReader`) |
 | `mark_m4_f16w.tflite` | 57MB | 마크 유무·종·임베딩 (`MarkReader`) |
 
-**정본은 ML 저장소의 DVC** 다(`s3://nursemate-ml-models` · `ap-northeast-2`). 실행 정밀도 계약 · 기기 실측은
+**정본은 ML 저장소의 DVC** 다(`s3://nursemate-ml-models-new` · `ap-northeast-2`). 실행 정밀도 계약 · 기기 실측은
 각 모델 폴더 `INFO.md` 「Android 배포본 (LiteRT)」. 릴리스 빌드 전에 받아 둔다:
 
 ```bash
-# 사전: dvc(brew install dvc) · ML 저장소 SSH 접근 · 버킷 읽기 권한이 있는 AWS 프로필
+# 사전: dvc(brew install dvc) · ML 저장소 SSH 접근 · 새 계정(2026-12) 버킷 읽기 키가 든 AWS 프로필 `nursemate-dvc`
 ML=git@github.com:Two-Park-One-Bae/ML.git
 for p in seg/20260610-rfdetr-seg-small/litert/rfdetr_seg_small_f16w.tflite \
          mark/20260925-convnext-species/litert/mark_m4_f16w.tflite \
@@ -72,7 +72,7 @@ ML 클론이 이미 있으면 `dvc pull` 후 복사하는 쪽이 더 빠르다.
   모델**이었지만, 그걸 확인하려고 두 파일을 통째로 비교해야 했다. 이제 해시 하나로 끝난다.
 - CI 도 **같은 파일**을 읽어 받는다(`release-smoke.yml`). DVC 원격은 내용주소 저장소라
   객체 키가 곧 md5 여서, 러너는 `dvc` 도 ML 저장소 접근 권한도 필요하지 않다 —
-  `aws s3 cp s3://nursemate-ml-models/files/md5/<앞2>/<나머지>` 를 항목마다 돌린다.
+  `aws s3 cp s3://nursemate-ml-models-new/files/md5/<앞2>/<나머지>` 를 항목마다 돌린다.
   **받는 경로와 검사가 같은 값을 쓰므로 갈라질 수 없다.**
 - 앱은 첫 식별 때 asset 을 앱 전용 저장소로 꺼내 쓴다(`PillModelFile`). 저장소를 두 배 쓰므로
   Play Asset Delivery 나 원격 다운로드로 옮기는 건 따로 정해야 한다 — **NM-396 은 그 티켓이
